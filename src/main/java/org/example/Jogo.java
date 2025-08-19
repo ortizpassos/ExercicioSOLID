@@ -1,31 +1,32 @@
 package org.example;
 
-class Jogo {
-    String nome;
-    double preco;
-    int estoque;
+import java.util.Objects;
+
+public class Jogo {
+    private  String nome;
+    private  double preco;
+    private int estoque;
 
     public Jogo(String nome, double preco, int estoque) {
-        this.nome = nome;
+        this.nome = Objects.requireNonNull(nome, "nome é obrigatório");
+        if (nome.isBlank()) throw new IllegalArgumentException("nome não pode ser vazio");
+        if (preco < 0) throw new IllegalArgumentException("preço não pode ser negativo");
+        if (estoque < 0) throw new IllegalArgumentException("estoque não pode ser negativo");
         this.preco = preco;
         this.estoque = estoque;
     }
 
-    public void vender() {
-        if(estoque > 0) {
-            estoque--;
-            System.out.println(nome + " vendido!");
-            enviarEmailCliente();
-        } else {
-            System.out.println("Jogo esgotado!");
+    public String getNome()   { return nome; }
+    public double getPreco()  { return preco; }
+    public int getEstoque()   { return estoque; }
+
+    public boolean possuiEstoque() { return estoque > 0; }
+
+    /** regra de domínio: reduzir estoque de 1 unidade */
+    public void debitarUmaUnidade() {
+        if (!possuiEstoque()) {
+            throw new IllegalStateException("Jogo esgotado");
         }
-    }
-
-    public void enviarEmailCliente() {
-        System.out.println("Email enviado sobre a compra do jogo " + nome);
-    }
-
-    public void atualizarEstoqueBanco() {
-        System.out.println("Estoque do jogo atualizado no banco de dados");
+        estoque--;
     }
 }
