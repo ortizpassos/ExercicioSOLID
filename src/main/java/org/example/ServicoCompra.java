@@ -1,8 +1,8 @@
 package org.example;
 
 public class ServicoCompra {
-    private  Pagamento pagamento;
-    private  Notificacao notificacao;
+    private final Pagamento pagamento;
+    private final Notificacao notificacao;
 
     public ServicoCompra(Pagamento pagamento, Notificacao notificacao) {
         this.pagamento = pagamento;
